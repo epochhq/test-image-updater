@@ -3,9 +3,6 @@
   "extends": [
     "config:recommended"
   ],
-  "minimumReleaseAge": "14 days",
-  "minimumReleaseAgeBehaviour": "timestamp-required",
-  "internalChecksFilter": "strict",
   "nix": {
     "enabled": true
   },
@@ -152,35 +149,14 @@
       "groupName": "Nix package sets"
     },
     {
-      "description": "The approved crypto/x509 security release is the only compiler age exception.",
-      "matchManagers": [
-        "gomod",
-        "custom.regex"
-      ],
-      "matchDatasources": [
-        "golang-version"
-      ],
-      "matchPackageNames": [
-        "go",
-        "demo-go"
-      ],
-      "matchJsonata": [
-        "version = '1.27.3'"
-      ],
-      "minimumReleaseAge": "0 days"
-    },
-    {
-      "description": "Keep the official maintained runtime and refuse undated ordinary digest updates.",
+      "description": "Keep the official maintained runtime.",
       "matchManagers": [
         "dockerfile"
       ],
       "matchPackageNames": [
         "gcr.io/distroless/static-debian13"
       ],
-      "allowedVersions": "/^nonroot$/",
-      "minimumReleaseAge": "14 days",
-      "minimumReleaseAgeBehaviour": "timestamp-required",
-      "internalChecksFilter": "strict"
+      "allowedVersions": "/^nonroot$/"
     },
     {
       "matchManagers": [
@@ -191,10 +167,5 @@
       ],
       "groupName": "Go compiler"
     }
-  ],
-  "vulnerabilityAlerts": {
-    "minimumReleaseAge": "14 days",
-    "minimumReleaseAgeBehaviour": "timestamp-required",
-    "internalChecksFilter": "strict"
-  }
+  ]
 }

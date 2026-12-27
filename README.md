@@ -65,11 +65,9 @@ The dependency target prepares an image containing the verified modules. The off
 
 ## Dependency updates
 
-Renovate requires 14-day published timestamps for normal updates and vulnerability alerts. The exact Go 1.27.3 crypto/x509 release is the sole compiler age exception. Go module versions, compiler source, compiler recipe input and builder image update as a group within the supported Go 1.27 line. Native Nix lock regeneration owns archive hashes. Package-set revisions use the maintained GitHub digest datasource's commit timestamps. The Renovate operator must support native postUpgradeTasks.installTools and allow exactly `nix --extra-experimental-features 'nix-command flakes' flake lock`.
+Renovate proposes a release as soon as it is published, without a waiting period. Go module versions, compiler source, compiler recipe input and builder image update as a group within the supported Go 1.27 line. Native Nix lock regeneration owns archive hashes. Package-set revisions use the maintained GitHub digest datasource's commit timestamps. The Renovate operator must support native postUpgradeTasks.installTools and allow exactly `nix --extra-experimental-features 'nix-command flakes' flake lock`.
 
 The runtime retains official Distroless nonroot behavior on the currently maintained Debian 13 family. The pinned digest includes the [upstream CA remediation](https://github.com/GoogleContainerTools/distroless/commit/73f4b38fb74c96475f47f56eb81ad267246939f4), backed by Debian's ca-certificates security package.
-
-Renovate's native Docker datasource currently supplies release timestamps only for Docker Hub. Ordinary GCR Distroless digest updates remain pending under timestamp-required policy. Automatic ordinary update qualification remains open until a maintained timestamp-capable path is proven. The exact security image above has retained upstream provenance.
 
 ## Deployment purpose
 
