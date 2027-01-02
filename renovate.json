@@ -100,7 +100,7 @@
       ],
       "autoReplaceGlobalMatch": true,
       "constraints": {
-        "nix": "2.35.5"
+        "nix": "2.36.1"
       },
       "postUpgradeTasks": {
         "commands": [
