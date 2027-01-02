@@ -1,6 +1,6 @@
 module github.com/EpochBoy/test-image-updater
 
-go 1.27.3
+go 1.27.5
 
 require github.com/prometheus/client_golang v1.25.0
 
